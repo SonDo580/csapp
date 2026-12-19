@@ -189,7 +189,9 @@ long mult2(long a, long b) {
   - First 6 arguments: %rdi, %rsi, %rdx, %rcx, %r8, %r9
   - Return value: %rax
 - Stack:
-  - arg 7 -> arg n
+  - arg 7 -> arg n:
+    - stored in caller's frame, at higher addresses than return address
+    - pushed right-to-left, so arg 7 ends up right next to return address
   - only allocate stack space when needed
 
 ## Data flow examples
@@ -286,7 +288,9 @@ long mult2 (long a, long b)
 ```
 | ...             | \
 |-----------------| |
-| args 7+         | | caller frame
+| callee's arg 8  | |
+|-----------------| | caller frame
+| callee's arg 7  | |
 |-----------------| |
 | return addr     | /
 |-----------------|
